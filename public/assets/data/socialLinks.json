@@ -1,12 +1,12 @@
 [
 	{
 		"icon": "faFacebook",
-		"url": "http://www.facebook.com/gaurav.shilpakar",
+		"url": "https://www.facebook.com/gaurav.shilpakar",
 		"title": "Facebook"
 	},
 	{
 		"icon": "faTwitter",
-		"url": "http://www.twitter.com/gauravshilpakar",
+		"url": "https://www.twitter.com/gauravshilpakar",
 		"title": "Twitter"
 	},
 	{
@@ -16,7 +16,7 @@
 	},
 	{
 		"icon": "faGithub",
-		"url": "http://www.github.com/gauravshilpakar",
+		"url": "https://www.github.com/gauravshilpakar",
 		"title": "GitHub"
 	},
 	{
