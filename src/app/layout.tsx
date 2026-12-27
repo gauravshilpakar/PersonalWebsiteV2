@@ -1,22 +1,44 @@
+import { config } from "@fortawesome/fontawesome-svg-core";
+import "@fortawesome/fontawesome-svg-core/styles.css";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { IBM_Plex_Sans, Space_Mono } from "next/font/google";
 import "./globals.css";
 
-const ibmSans = IBM_Plex_Sans({
-	variable: "--font-sans",
+// The stylesheet is imported above so server-rendered icons are sized on first paint.
+config.autoAddCss = false;
+
+const plexSans = IBM_Plex_Sans({
+	variable: "--font-plex-sans",
 	subsets: ["latin"],
 });
 
 const spaceMono = Space_Mono({
 	variable: "--font-space-mono",
-	weight: "400",
+	subsets: ["latin"],
+	weight: ["400", "700"],
 });
 
+const title = "Gaurav Shilpakar, Software Developer";
+const description =
+	"Gaurav Shilpakar is a full stack software developer at MetLife in Cary, North Carolina, working with Spring Boot, React and Azure.";
+
+// The preview image comes from opengraph-image.jpg in this folder.
 export const metadata: Metadata = {
-	title: "Gaurav Shilpakar - Software Developer",
-	description:
-		"Personal portfolio website of Gaurav Shilpakar, Software Developer at MetLife. Computer Engineer specializing in full-stack development, automation, and design.",
+	// The apex domain redirects to www.
+	metadataBase: new URL("https://www.gauravshilpakar.com"),
+	title,
+	description,
+	alternates: { canonical: "/" },
+	openGraph: {
+		type: "website",
+		url: "/",
+		siteName: "Gaurav Shilpakar",
+		title,
+		description,
+		locale: "en_US",
+	},
+	twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({
@@ -25,8 +47,11 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en">
-			<body className={`antialiased`}>
+		<html
+			lang="en"
+			className={`${plexSans.variable} ${spaceMono.variable}`}
+		>
+			<body className="antialiased">
 				{children}
 				<Analytics />
 			</body>
