@@ -1,168 +1,47 @@
-"use client";
-
-import { faGithub } from "@fortawesome/free-brands-svg-icons";
-import { faExternalLink } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Link from "next/link";
-import { useEffect, useState } from "react";
-
-interface Work {
-	id: number;
-	title: string;
-	date: number;
-	description: string;
-	github: string;
-	link: string;
-	path: string;
-	techstack: string;
-}
+import works from "../../public/assets/data/works.json";
 
 export default function Works() {
-	const [works, setWorks] = useState<Work[]>([]);
-
-	useEffect(() => {
-		fetch("/assets/data/works.json")
-			.then((response) => response.json())
-			.then((data) => {
-				// Sort by id
-				const sorted = data.sort((a: Work, b: Work) => b.date - a.date);
-				setWorks(sorted);
-			})
-			.catch((error) => console.error("Error loading works:", error));
-	}, []);
+	const sorted = [...works].sort((a, b) => Number(b.date) - Number(a.date));
 
 	return (
-		<div className="section-container" id="works">
-			<div className="text-center">
-				<h2>Works</h2>
-			</div>
-			<div className="text-center flex flex-col gap-5">
-				<div></div>
-				{works.map((work) => (
-					<div key={work.id} className="work-card text-lg ">
-						<p className="font-semibold">
-							{work.title}{" "}
-							<span className="font-normal">{work.date}</span>{" "}
+		<section className="section" id="works">
+			<h2 className="section-title">Projects</h2>
+			<ul className="grid gap-x-16 gap-y-12 md:grid-cols-2">
+				{sorted.map((work) => (
+					<li key={work.id}>
+						<h3 className="font-mono text-xl font-bold">
+							{work.title}
+						</h3>
+						<p className="text-muted">{work.date}</p>
+						<p className="mt-3 text-lg">{work.description}</p>
+						<p className="mt-3 text-accent">{work.techstack}</p>
+						<div className="mt-2 flex gap-6">
 							{work.link && (
-								<Link
+								<a
 									href={work.link}
 									target="_blank"
 									rel="noopener noreferrer"
-									className="fa-icon-white"
+									aria-label={`${work.linkLabel} for ${work.title}`}
+									className="text-link py-2"
 								>
-									<FontAwesomeIcon
-										icon={faExternalLink}
-										size="xs"
-									/>
-								</Link>
+									{work.linkLabel}
+								</a>
 							)}
 							{work.github && (
-								<Link
+								<a
 									href={work.github}
 									target="_blank"
 									rel="noopener noreferrer"
-									className="fa-icon-white"
+									aria-label={`GitHub repository for ${work.title}`}
+									className="text-link py-2"
 								>
-									<FontAwesomeIcon
-										icon={faGithub}
-										size="xs"
-									/>
-								</Link>
+									GitHub
+								</a>
 							)}
-						</p>
-						<p>{work.description}</p>
-						{work.techstack && (
-							<div className="text-sm text-orange-300 font-mono flex justify-center">
-								<strong>Tech: </strong>
-								<p className="flex gap-2">
-									{work.techstack
-										.split(",")
-										.map((tech, index) => (
-											<span
-												key={index}
-												className="bg-orange-50/10 px-2"
-											>
-												{tech.trim()}
-											</span>
-										))}
-								</p>
-							</div>
-						)}
-					</div>
+						</div>
+					</li>
 				))}
-			</div>
-		</div>
+			</ul>
+		</section>
 	);
 }
-// {works.map((work) => (
-// 	<div
-// 		key={work.id}
-// 		className="work-card"
-// 		style={{
-// 			border: "1px solid #fcf8e3",
-// 			padding: "20px",
-// 			maxWidth: "350px",
-// 			width: "100%",
-// 		}}
-// 	>
-// 		{work.path && (
-// 			<Image
-// 				src={`/assets/img/${work.path}`}
-// 				alt={work.title}
-// 				width={350}
-// 				height={200}
-// 				className="img-responsive"
-// 				style={{ marginBottom: "15px" }}
-// 			/>
-// 		)}
-// 		<h3>{work.title}</h3>
-// 		<p
-// 			className="text-xl"
-// 			style={{
-// 				margin: "15px 0",
-// 				minHeight: "60px",
-// 			}}
-// 		>
-// 			{work.description}
-// 		</p>
-// 		<p
-// 			className="text-xl"
-// 			style={{
-// 				color: "#aaa",
-// 				marginBottom: "15px",
-// 			}}
-// 		>
-// 			<strong>Tech:</strong> {work.techstack}
-// 		</p>
-// 		<div
-// 			style={{ display: "flex", gap: "15px" }}
-// 		>
-// 			{work.github && (
-// 				<a
-// 					href={work.github}
-// 					target="_blank"
-// 					rel="noopener noreferrer"
-// 					className="fa-icon-white text-xl"
-// 				>
-// 					<FontAwesomeIcon
-// 						icon={faGithub}
-// 					/>{" "}
-// 					GitHub
-// 				</a>
-// 			)}
-// 			{work.link && (
-// 				<a
-// 					href={work.link}
-// 					target="_blank"
-// 					rel="noopener noreferrer"
-// 					className="fa-icon-white text-xl"
-// 				>
-// 					<FontAwesomeIcon
-// 						icon={faExternalLinkAlt}
-// 					/>{" "}
-// 					Demo
-// 				</a>
-// 			)}
-// 		</div>
-// 	</div>
-// ))}
